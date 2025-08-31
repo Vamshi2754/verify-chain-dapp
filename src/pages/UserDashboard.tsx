@@ -69,10 +69,10 @@ const UserDashboard = () => {
         </div>
 
         <div className="text-center mt-16">
-          <p className="text-sm text-muted-foreground flex items-center justify-center">
+          <div className="text-sm text-muted-foreground flex items-center justify-center">
             <div className="w-2 h-2 bg-primary rounded-full mr-2 animate-cyber-pulse"></div>
             Powered by blockchain technology for maximum security and transparency
-          </p>
+          </div>
         </div>
       </div>
     </div>

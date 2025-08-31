@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { ethers } from "ethers";
 import { finalABI, CONTRACT_CONFIG } from "./contractABI";
 
@@ -14,26 +14,53 @@ import ProductOwner from "./pages/ProductOwner";
 import Customer from "./pages/Customer";
 import NotFound from "./pages/NotFound";
 
+// Contract function following Remix process
+const getContract = async () => {
+  const provider = new ethers.BrowserProvider(window.ethereum);
+  const signer = await provider.getSigner();
+  return new ethers.Contract(CONTRACT_CONFIG.contractAddress, finalABI, signer);
+};
+
 const queryClient = new QueryClient();
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<UserDashboard />} />
-          <Route path="/product-owner" element={<ProductOwner />} />
-          <Route path="/customer" element={<Customer />} />
-          <Route path="/admin" element={<AdminLogin />} />
-          <Route path="/admin/dashboard" element={<AdminDashboard />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
-);
+const App = () => {
+  const [contract, setContract] = useState<ethers.Contract | null>(null);
+
+  // Initialize contract when wallet is connected
+  useEffect(() => {
+    const initializeContract = async () => {
+      if (window.ethereum && window.ethereum.selectedAddress) {
+        try {
+          const contractInstance = await getContract();
+          setContract(contractInstance);
+        } catch (error) {
+          console.error("Failed to initialize contract:", error);
+        }
+      }
+    };
+
+    initializeContract();
+  }, []);
+
+  return (
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<UserDashboard />} />
+            <Route path="/product-owner" element={<ProductOwner />} />
+            <Route path="/customer" element={<Customer />} />
+            <Route path="/admin" element={<AdminLogin />} />
+            <Route path="/admin/dashboard" element={<AdminDashboard />} />
+            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </BrowserRouter>
+      </TooltipProvider>
+    </QueryClientProvider>
+  );
+};
 
 export default App;

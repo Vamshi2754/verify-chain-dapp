@@ -1,73 +1,152 @@
-# Welcome to your Lovable project
+# VerifyChain - Blockchain Product Verification System
 
-## Project info
+A decentralized application (dApp) for verifying product authenticity using blockchain technology. This system helps combat counterfeit products by providing a transparent and immutable verification process.
 
-**URL**: https://lovable.dev/projects/109ad838-f6b5-450a-b351-a061aa1dc9ca
+## 🚀 Features
 
-## How can I edit this code?
+### For Product Owners
+- **Product Submission**: Submit products for admin approval
+- **Status Tracking**: Monitor product approval status (Processing/Approved/Rejected)
+- **QR Code Generation**: Generate QR codes for approved products
+- **Product Management**: View and manage all submitted products
 
-There are several ways of editing your application.
+### For Customers
+- **Product Verification**: Verify product authenticity using Product ID or QR code
+- **Real-time Results**: Get instant verification status from blockchain
+- **Detailed Information**: View complete product details and verification history
 
-**Use Lovable**
+### For Admins
+- **Approval Workflow**: Review and approve/reject submitted products
+- **Dashboard Analytics**: View system statistics and product counts
+- **Product Management**: Manage all products across different statuses
+- **Admin Controls**: Add/remove admins and authorize manufacturers
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/109ad838-f6b5-450a-b351-a061aa1dc9ca) and start prompting.
+## 🛠️ Technology Stack
 
-Changes made via Lovable will be committed automatically to this repo.
+- **Frontend**: React + TypeScript + Vite
+- **UI Framework**: Tailwind CSS + shadcn/ui
+- **Blockchain**: Ethereum (Sepolia Testnet)
+- **Smart Contract**: Solidity
+- **Wallet Integration**: MetaMask + Ethers.js
+- **Styling**: Custom cyberpunk theme with gradients
 
-**Use your preferred IDE**
+## 📋 Prerequisites
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+- Node.js (v16 or higher)
+- MetaMask browser extension
+- Sepolia testnet ETH for gas fees
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+## 🚀 Installation
 
-Follow these steps:
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd verify-fake-product
+   ```
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+3. **Start the development server**
+   ```bash
+   npm run dev
+   ```
 
-# Step 3: Install the necessary dependencies.
-npm i
+4. **Open your browser**
+   Navigate to `http://localhost:5173`
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
+## 🔧 Smart Contract Deployment
 
-**Edit a file directly in GitHub**
+1. **Deploy to Remix IDE**
+   - Go to [Remix IDE](https://remix.ethereum.org/)
+   - Copy the `VerifyChain.sol` contract
+   - Compile and deploy to Sepolia testnet
+   - Copy the deployed contract address
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+2. **Update Contract Address**
+   - Open `src/contractABI.js`
+   - Update `CONTRACT_CONFIG.contractAddress` with your deployed address
 
-**Use GitHub Codespaces**
+## 🎯 Usage
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+### Product Owner Workflow
+1. Connect MetaMask wallet
+2. Navigate to "Product Owner" page
+3. Fill in product details and submit
+4. Wait for admin approval
+5. Generate QR codes for approved products
 
-## What technologies are used for this project?
+### Customer Verification
+1. Navigate to "Customer" page
+2. Enter Product ID or scan QR code
+3. View verification results instantly
 
-This project is built with:
+### Admin Panel
+1. Connect admin wallet
+2. Navigate to "Admin Dashboard"
+3. Review pending products
+4. Approve or reject with reasons
+5. Monitor system statistics
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## 📱 QR Code Integration
 
-## How can I deploy this project?
+The system generates QR codes that link directly to the verification page with the product ID pre-filled. Users can scan these codes to instantly verify product authenticity.
 
-Simply open [Lovable](https://lovable.dev/projects/109ad838-f6b5-450a-b351-a061aa1dc9ca) and click on Share -> Publish.
+## 🔒 Security Features
 
-## Can I connect a custom domain to my Lovable project?
+- **Admin Approval**: All products require admin approval before going live
+- **Blockchain Immutability**: All data is stored on the blockchain
+- **Role-based Access**: Different permissions for owners, customers, and admins
+- **Transparent Process**: All actions are recorded on the blockchain
 
-Yes, you can!
+## 🎨 UI/UX Features
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+- **Modern Design**: Cyberpunk-inspired theme with gradients
+- **Responsive Layout**: Works on desktop and mobile devices
+- **Real-time Updates**: Live status updates and notifications
+- **Intuitive Navigation**: Easy-to-use interface for all user types
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+## 📊 Contract Functions
+
+### Core Functions
+- `submitProduct()` - Submit product for approval
+- `approveProduct()` - Admin approves product
+- `rejectProduct()` - Admin rejects product with reason
+- `verifyProduct()` - Verify product authenticity
+- `getProduct()` - Get product details
+
+### Admin Functions
+- `getProcessingProducts()` - Get pending products
+- `getApprovedProducts()` - Get approved products
+- `getRejectedProducts()` - Get rejected products
+- `addAdmin()` - Add new admin
+- `removeAdmin()` - Remove admin
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test thoroughly
+5. Submit a pull request
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
+## 🆘 Support
+
+For support and questions:
+- Check the documentation
+- Review the smart contract code
+- Test on Sepolia testnet first
+
+## 🔮 Future Enhancements
+
+- IPFS integration for product images
+- Mobile app development
+- Advanced analytics dashboard
+- Multi-chain support
+- API for third-party integrations

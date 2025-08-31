@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react';
-import { BrowserProvider, JsonRpcSigner } from 'ethers';
+import { BrowserProvider, JsonRpcSigner, Contract } from 'ethers';
+import { finalABI, CONTRACT_CONFIG } from '../contractABI';
 
 interface WalletState {
   account: string | null;
   provider: BrowserProvider | null;
   signer: JsonRpcSigner | null;
+  contract: Contract | null;
   chainId: string | null;
   isConnected: boolean;
   isLoading: boolean;
@@ -17,11 +19,19 @@ declare global {
   }
 }
 
+// Contract function following Remix process
+const getContract = async () => {
+  const provider = new BrowserProvider(window.ethereum);
+  const signer = await provider.getSigner();
+  return new Contract(CONTRACT_CONFIG.contractAddress, finalABI, signer);
+};
+
 export const useWallet = () => {
   const [walletState, setWalletState] = useState<WalletState>({
     account: null,
     provider: null,
     signer: null,
+    contract: null,
     chainId: null,
     isConnected: false,
     isLoading: false,
@@ -45,10 +55,14 @@ export const useWallet = () => {
       const signer = await provider.getSigner();
       const network = await provider.getNetwork();
 
+      // Get contract instance following Remix process
+      const contractInstance = await getContract();
+
       setWalletState({
         account: accounts[0],
         provider,
         signer,
+        contract: contractInstance,
         chainId: network.chainId.toString(),
         isConnected: true,
         isLoading: false,
@@ -68,6 +82,7 @@ export const useWallet = () => {
       account: null,
       provider: null,
       signer: null,
+      contract: null,
       chainId: null,
       isConnected: false,
       isLoading: false,
